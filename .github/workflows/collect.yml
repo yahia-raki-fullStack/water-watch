@@ -1,0 +1,43 @@
+# Reads the day's dam levels from maadialna.ma and commits them to data/.
+# Runs at 12:00 and 18:00 Morocco time (UTC+1), since the source's publishing hour is not fixed.
+# A run that finds nothing new commits nothing. A run that fails (source down, figures that do not add
+# up, or a source stuck on an old day) fails the workflow, and GitHub emails the repository owner.
+name: Collect dam levels
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run collect
+      - name: Commit new readings
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          latest=$(ls data/daily | sort | tail -1 | cut -c1-10)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dam levels for $latest"
+          git push

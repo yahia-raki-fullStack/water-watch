@@ -1,0 +1,523 @@
+{
+  "date": "2026-12-14",
+  "fetchedAt": "2026-12-15T09:33:50.913Z",
+  "source": {
+    "name": "Ministère de l’Équipement et de l’Eau, plateforme Maa Dialna",
+    "pages": [
+      "https://maadialna.ma/ar",
+      "https://maadialna.ma/ar/get-bassin"
+    ]
+  },
+  "national": {
+    "rate": 64.99,
+    "stockMm3": 11065.83,
+    "capacityMm3": 17027.59,
+    "rateLastYear": 31.41
+  },
+  "basins": [
+    {
+      "id": "MH5",
+      "nameAr": "أبي رقراق",
+      "rate": 74.89,
+      "stockMm3": 1103.38,
+      "rateLastYear": 48.78,
+      "damCount": 5,
+      "dams": [
+        {
+          "nameAr": "تيداس",
+          "rate": 79.27,
+          "stockMm3": 400.93,
+          "rateLastYear": null
+        },
+        {
+          "nameAr": "تامسنا",
+          "rate": 76.86,
+          "stockMm3": 39.66,
+          "rateLastYear": 34.84
+        },
+        {
+          "nameAr": "محمد بن عبد الله",
+          "rate": 74.66,
+          "stockMm3": 644.67,
+          "rateLastYear": 79.93
+        },
+        {
+          "nameAr": "المالح",
+          "rate": 44.76,
+          "stockMm3": 17.37,
+          "rateLastYear": 22.72
+        },
+        {
+          "nameAr": "الحمر",
+          "rate": 5.42,
+          "stockMm3": 0.75,
+          "rateLastYear": 12.8
+        }
+      ]
+    },
+    {
+      "id": "MH4",
+      "nameAr": "زيز كير غريس",
+      "rate": 60.21,
+      "stockMm3": 330.1,
+      "rateLastYear": 52.46,
+      "damCount": 3,
+      "dams": [
+        {
+          "nameAr": "حسن الداخل",
+          "rate": 80.57,
+          "stockMm3": 231.7,
+          "rateLastYear": 72.05
+        },
+        {
+          "nameAr": "قدوسة",
+          "rate": 42.52,
+          "stockMm3": 95.31,
+          "rateLastYear": 35.87
+        },
+        {
+          "nameAr": "تودغى",
+          "rate": 8.44,
+          "stockMm3": 3.08,
+          "rateLastYear": null
+        }
+      ]
+    },
+    {
+      "id": "MH7",
+      "nameAr": "تانسيفت",
+      "rate": 81.93,
+      "stockMm3": 166.46,
+      "rateLastYear": 48.97,
+      "damCount": 5,
+      "dams": [
+        {
+          "nameAr": "أبو العباس السبتي",
+          "rate": 90.24,
+          "stockMm3": 20.19,
+          "rateLastYear": 68.85
+        },
+        {
+          "nameAr": "يعقوب المنصور",
+          "rate": 86.02,
+          "stockMm3": 49.85,
+          "rateLastYear": 36.7
+        },
+        {
+          "nameAr": "مولاي عبد الرحمان",
+          "rate": 82.53,
+          "stockMm3": 49.24,
+          "rateLastYear": 63.49
+        },
+        {
+          "nameAr": "لالة تاكركوست",
+          "rate": 75.92,
+          "stockMm3": 38.27,
+          "rateLastYear": 22.42
+        },
+        {
+          "nameAr": "بن سليمان الجزولي",
+          "rate": 69.84,
+          "stockMm3": 8.91,
+          "rateLastYear": 100
+        }
+      ]
+    },
+    {
+      "id": "MH3",
+      "nameAr": "سبو",
+      "rate": 71.34,
+      "stockMm3": 3831.07,
+      "rateLastYear": 41.47,
+      "damCount": 11,
+      "dams": [
+        {
+          "nameAr": "علال الفاسي",
+          "rate": 97.66,
+          "stockMm3": 15.31,
+          "rateLastYear": 100
+        },
+        {
+          "nameAr": "القنصرة",
+          "rate": 91.03,
+          "stockMm3": 186.49,
+          "rateLastYear": 22.92
+        },
+        {
+          "nameAr": "الساهلة",
+          "rate": 88.77,
+          "stockMm3": 63.16,
+          "rateLastYear": 32.69
+        },
+        {
+          "nameAr": "منع سبو",
+          "rate": 85.51,
+          "stockMm3": 18.67,
+          "rateLastYear": 100
+        },
+        {
+          "nameAr": "باب لوطا",
+          "rate": 83.71,
+          "stockMm3": 28.86,
+          "rateLastYear": 58.33
+        },
+        {
+          "nameAr": "بوهودة",
+          "rate": 78.61,
+          "stockMm3": 35.29,
+          "rateLastYear": 74.3
+        },
+        {
+          "nameAr": "إدريس الأول",
+          "rate": 71.86,
+          "stockMm3": 772.56,
+          "rateLastYear": 35.68
+        },
+        {
+          "nameAr": "الوحدة",
+          "rate": 70.98,
+          "stockMm3": 2450.11,
+          "rateLastYear": 42.51
+        },
+        {
+          "nameAr": "سيدي الشاهد",
+          "rate": 60,
+          "stockMm3": 92.41,
+          "rateLastYear": 40.37
+        },
+        {
+          "nameAr": "أسفالو",
+          "rate": 56.79,
+          "stockMm3": 167.45,
+          "rateLastYear": 34.03
+        },
+        {
+          "nameAr": "ميشليفن",
+          "rate": 54.63,
+          "stockMm3": 0.75,
+          "rateLastYear": 64.47
+        }
+      ]
+    },
+    {
+      "id": "MH1",
+      "nameAr": "ملوية",
+      "rate": 68.28,
+      "stockMm3": 478.99,
+      "rateLastYear": 27.07,
+      "damCount": 8,
+      "dams": [
+        {
+          "nameAr": "سد على واد زا",
+          "rate": 100,
+          "stockMm3": 87.92,
+          "rateLastYear": 100
+        },
+        {
+          "nameAr": "صفيصيف",
+          "rate": 98.9,
+          "stockMm3": 17.27,
+          "rateLastYear": null
+        },
+        {
+          "nameAr": "الركيزة",
+          "rate": 88.46,
+          "stockMm3": 13.8,
+          "rateLastYear": null
+        },
+        {
+          "nameAr": "تمالوت",
+          "rate": 88.34,
+          "stockMm3": 42.28,
+          "rateLastYear": 13.27
+        },
+        {
+          "nameAr": "مشرع حمادي",
+          "rate": 67.18,
+          "stockMm3": 3.14,
+          "rateLastYear": 98.26
+        },
+        {
+          "nameAr": "الحسن الثاني",
+          "rate": 61.37,
+          "stockMm3": 217.06,
+          "rateLastYear": 16.46
+        },
+        {
+          "nameAr": "محمد الخامس",
+          "rate": 57.34,
+          "stockMm3": 94.58,
+          "rateLastYear": 12.06
+        },
+        {
+          "nameAr": "إنجيل",
+          "rate": 31.61,
+          "stockMm3": 2.95,
+          "rateLastYear": 26.18
+        }
+      ]
+    },
+    {
+      "id": "MH8",
+      "nameAr": "سوس ماسة",
+      "rate": 52.17,
+      "stockMm3": 377.13,
+      "rateLastYear": 18.87,
+      "damCount": 9,
+      "dams": [
+        {
+          "nameAr": "الدخيلة",
+          "rate": 94.87,
+          "stockMm3": 0.22,
+          "rateLastYear": 52.42
+        },
+        {
+          "nameAr": "مولاي عبد الله",
+          "rate": 93.37,
+          "stockMm3": 76.5,
+          "rateLastYear": 53.76
+        },
+        {
+          "nameAr": "أهل سوس",
+          "rate": 91.6,
+          "stockMm3": 4.5,
+          "rateLastYear": 7.7
+        },
+        {
+          "nameAr": "أولوز",
+          "rate": 76.92,
+          "stockMm3": 68.43,
+          "rateLastYear": 31.53
+        },
+        {
+          "nameAr": "سيدي عبد الله",
+          "rate": 51.54,
+          "stockMm3": 5.39,
+          "rateLastYear": null
+        },
+        {
+          "nameAr": "يوسف بن تاشفين",
+          "rate": 49.34,
+          "stockMm3": 143.51,
+          "rateLastYear": 12.85
+        },
+        {
+          "nameAr": "عبد المومن",
+          "rate": 36.44,
+          "stockMm3": 72.3,
+          "rateLastYear": 10.45
+        },
+        {
+          "nameAr": "إمي الخنك",
+          "rate": 28.17,
+          "stockMm3": 2.05,
+          "rateLastYear": 19.59
+        },
+        {
+          "nameAr": "المختار السوسي",
+          "rate": 10.61,
+          "stockMm3": 4.22,
+          "rateLastYear": 10.61
+        }
+      ]
+    },
+    {
+      "id": "MH2",
+      "nameAr": "اللوكوس",
+      "rate": 71.2,
+      "stockMm3": 1393.1,
+      "rateLastYear": 44.7,
+      "damCount": 13,
+      "dams": [
+        {
+          "nameAr": "خروب",
+          "rate": 88.46,
+          "stockMm3": 166.95,
+          "rateLastYear": 53.4
+        },
+        {
+          "nameAr": "طنجة المتوسط",
+          "rate": 83.8,
+          "stockMm3": 18.95,
+          "rateLastYear": 57.15
+        },
+        {
+          "nameAr": "الشريف الإدريسي",
+          "rate": 81.92,
+          "stockMm3": 109.31,
+          "rateLastYear": 75.43
+        },
+        {
+          "nameAr": "سمير",
+          "rate": 78.04,
+          "stockMm3": 35.16,
+          "rateLastYear": 53.81
+        },
+        {
+          "nameAr": "م. لحسن بن المهدي",
+          "rate": 77.19,
+          "stockMm3": 22.81,
+          "rateLastYear": 28.1
+        },
+        {
+          "nameAr": "دار خروفة",
+          "rate": 76.66,
+          "stockMm3": 363.95,
+          "rateLastYear": 12.65
+        },
+        {
+          "nameAr": "شفشاون",
+          "rate": 75.09,
+          "stockMm3": 8.77,
+          "rateLastYear": 88.91
+        },
+        {
+          "nameAr": "تاسع أبريل 1947",
+          "rate": 65.66,
+          "stockMm3": 200.67,
+          "rateLastYear": 16.36
+        },
+        {
+          "nameAr": "وادي المخازن",
+          "rate": 64.74,
+          "stockMm3": 450.47,
+          "rateLastYear": 70.74
+        },
+        {
+          "nameAr": "النخلة",
+          "rate": 58.45,
+          "stockMm3": 2.46,
+          "rateLastYear": 100
+        },
+        {
+          "nameAr": "بن عبد الكريم الخطابي",
+          "rate": 36.6,
+          "stockMm3": 3.85,
+          "rateLastYear": 11.32
+        },
+        {
+          "nameAr": "إبن بطوطة",
+          "rate": 30.44,
+          "stockMm3": 8.88,
+          "rateLastYear": 30.35
+        },
+        {
+          "nameAr": "جمعة",
+          "rate": 16.03,
+          "stockMm3": 0.87,
+          "rateLastYear": 12.95
+        }
+      ]
+    },
+    {
+      "id": "MH9",
+      "nameAr": "درعة واد نون",
+      "rate": 41.01,
+      "stockMm3": 429.87,
+      "rateLastYear": 28.24,
+      "damCount": 4,
+      "dams": [
+        {
+          "nameAr": "أكدز",
+          "rate": 67.46,
+          "stockMm3": 165.11,
+          "rateLastYear": 23.68
+        },
+        {
+          "nameAr": "المنصور الذهبي",
+          "rate": 41.03,
+          "stockMm3": 182.71,
+          "rateLastYear": 39.06
+        },
+        {
+          "nameAr": "تويزكي الرمز",
+          "rate": 25.38,
+          "stockMm3": 19.8,
+          "rateLastYear": 25.38
+        },
+        {
+          "nameAr": "مولاي علي الشريف",
+          "rate": 22.22,
+          "stockMm3": 62.25,
+          "rateLastYear": 15.83
+        }
+      ]
+    },
+    {
+      "id": "MH6",
+      "nameAr": "أم الربيع",
+      "rate": 59.07,
+      "stockMm3": 2955.74,
+      "rateLastYear": 8.71,
+      "damCount": 11,
+      "dams": [
+        {
+          "nameAr": "سيدي إدريس",
+          "rate": 95.45,
+          "stockMm3": 0.53,
+          "rateLastYear": 100
+        },
+        {
+          "nameAr": "س. سعيد معاشو",
+          "rate": 92.04,
+          "stockMm3": 0.71,
+          "rateLastYear": 69.51
+        },
+        {
+          "nameAr": "مولاي يوسف",
+          "rate": 84.04,
+          "stockMm3": 108.05,
+          "rateLastYear": 57.14
+        },
+        {
+          "nameAr": "أحمد الحنصالي",
+          "rate": 83.41,
+          "stockMm3": 581.52,
+          "rateLastYear": 11.68
+        },
+        {
+          "nameAr": "الحسن الأول",
+          "rate": 80.74,
+          "stockMm3": 185.49,
+          "rateLastYear": 12.73
+        },
+        {
+          "nameAr": "بين الويدان",
+          "rate": 76.56,
+          "stockMm3": 974.87,
+          "rateLastYear": 12.54
+        },
+        {
+          "nameAr": "الداورات",
+          "rate": 66,
+          "stockMm3": 3.36,
+          "rateLastYear": 96.82
+        },
+        {
+          "nameAr": "أيت مسعود",
+          "rate": 61.93,
+          "stockMm3": 5.45,
+          "rateLastYear": 97.16
+        },
+        {
+          "nameAr": "تيمينوتين",
+          "rate": 55.52,
+          "stockMm3": 0.41,
+          "rateLastYear": 100
+        },
+        {
+          "nameAr": "المسيرة",
+          "rate": 41.32,
+          "stockMm3": 1094.89,
+          "rateLastYear": 2.77
+        },
+        {
+          "nameAr": "إمفوت",
+          "rate": 5.24,
+          "stockMm3": 0.47,
+          "rateLastYear": 10.8
+        }
+      ]
+    }
+  ]
+}
