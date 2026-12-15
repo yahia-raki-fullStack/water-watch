@@ -1,0 +1,380 @@
+---
+// A map drawn at build time: each dam is a small tube whose height follows its capacity and whose water
+// level is its fill rate. The whole country is shown, Sahara included. Visitors can zoom and pan: the land
+// grows, the tubes keep their size and spread apart, and more names fit as the dams move apart.
+import { geoMercator, geoPath } from 'd3-geo'
+import { scaleSqrt } from 'd3-scale'
+import map from '../data/morocco-map.json'
+import { damName, dams as allDams, type DamView } from '../lib/data.ts'
+import { dict, fmt, type Lang } from '../lib/i18n.ts'
+import { href } from '../lib/url.ts'
+
+type Props = { dams: DamView[]; lang: Lang; highlight?: string; labels?: number; animate?: boolean }
+const { dams, lang, highlight, labels = 6, animate = false } = Astro.props
+const t = dict[lang]
+const f = fmt(lang)
+
+const W = 760
+const H = 800
+const located = dams.filter((d): d is DamView & { location: NonNullable<DamView['location']> } => d.location !== null)
+// Every map shows the whole country the same way, so maps on different pages line up.
+// The top margin leaves room for the tallest tubes in the far north.
+const proj = geoMercator().fitExtent(
+  [
+    [16, 64],
+    [W - 16, H - 16],
+  ],
+  map.morocco as never,
+)
+const path = geoPath(proj)
+const size = (d: DamView) => d.capacityMm3 ?? d.stockMm3
+const height = scaleSqrt()
+  .domain([0, Math.max(...allDams.map(size))])
+  .range([8, 58])
+
+const tubes = located
+  .map((d) => {
+    const [x, y] = proj([d.location.lng, d.location.lat]) ?? [0, 0]
+    const h = height(size(d))
+    return { d, x, y, h, water: ((h - 3) * Math.min(d.rate, 100)) / 100 }
+  })
+  .sort((a, b) => a.y - b.y)
+// Names go on the biggest dams first, skipping any that would overlap a name already placed.
+const labelled = new Set<string>()
+const boxes: { x0: number; x1: number; y0: number; y1: number }[] = []
+const byTube = new Map(tubes.map((tb) => [tb.d.slug, tb]))
+const candidates = [...located].sort((a, b) => size(b) - size(a)).map((d) => d.slug)
+const rank = new Map(candidates.map((slug, i) => [slug, i]))
+const labelWidth = (d: DamView) => damName(d, lang).length * 6.6
+for (const slug of highlight ? [highlight, ...candidates] : candidates) {
+  if (labelled.size >= labels + (highlight ? 1 : 0)) break
+  const tb = byTube.get(slug)
+  if (!tb || labelled.has(slug)) continue
+  const w = labelWidth(tb.d)
+  const box = { x0: tb.x - w / 2 - 3, x1: tb.x + w / 2 + 3, y0: tb.y - tb.h - 20, y1: tb.y - tb.h - 2 }
+  if (slug !== highlight && boxes.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)) continue
+  boxes.push(box)
+  labelled.add(slug)
+}
+
+// Each tube is drawn as a glass cylinder: radius R, rims drawn as ellipses RY high.
+const R = 4.5
+const RY = 1.8
+const uid = Math.random().toString(36).slice(2, 7)
+const cyl = (x: number, top: number, bottom: number, r: number) =>
+  `M${x - r},${top} L${x - r},${bottom} A${r},${RY} 0 0 0 ${x + r},${bottom} L${x + r},${top}`
+---
+
+<figure class:list={['map', { 'fill-up': animate }]} data-map data-labels={labels} data-highlight={highlight}>
+  <div class="frame">
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t.mapTitle}>
+    <defs>
+      <linearGradient id={`glass-${uid}`} x1="0" x2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.75" />
+        <stop offset="0.3" stop-color="#fff" stop-opacity="0.2" />
+        <stop offset="0.75" stop-color="#fff" stop-opacity="0.05" />
+        <stop offset="1" stop-color="#0e3936" stop-opacity="0.2" />
+      </linearGradient>
+      <linearGradient id={`water-${uid}`} x1="0" x2="1">
+        <stop offset="0" stop-color="#155b86" />
+        <stop offset="0.35" stop-color="#3591c8" />
+        <stop offset="0.7" stop-color="#1d6fa3" />
+        <stop offset="1" stop-color="#0e466b" />
+      </linearGradient>
+    </defs>
+    <g class="land">
+      {map.neighbours.features.map((n) => <path class="neighbour" d={path(n as never) ?? ''} vector-effect="non-scaling-stroke" />)}
+      <path class="morocco" d={path(map.morocco as never) ?? ''} vector-effect="non-scaling-stroke" />
+    </g>
+    {
+      tubes.map(({ d, x, y, h, water }) => (
+        <a
+          href={href(lang, `dams/${d.slug}/`)}
+          class:list={['tube', { on: d.slug === highlight, dim: highlight && d.slug !== highlight }]}
+          aria-label={`${damName(d, lang)}: ${f.pct(d.rate)}`}
+          transform={`translate(${x},${y})`}
+          data-slug={d.slug}
+          data-x={x}
+          data-y={y}
+          data-h={h}
+          data-w={labelWidth(d)}
+          data-rank={rank.get(d.slug)}
+        >
+          <title>{`${damName(d, lang)}: ${f.pct(d.rate)}`}</title>
+          <ellipse class="shadow" cx={4} cy={0.5} rx={R + 3} ry={RY + 0.6} />
+          <path class="back" d={cyl(0, -h, 0, R)} fill={`url(#glass-${uid})`} />
+          {water > 0.5 && (
+            <g class="water">
+              <path d={cyl(0, -1 - water, -1, R - 1.3)} fill={`url(#water-${uid})`} />
+              <ellipse class="surface" cx={0} cy={-1 - water} rx={R - 1.3} ry={RY - 0.5} />
+            </g>
+          )}
+          <path class="glass" d={cyl(0, -h, 0, R)} />
+          <ellipse class="rim" cx={0} cy={-h} rx={R} ry={RY} />
+          <line class="shine" x1={-R + 2} x2={-R + 2} y1={-h + 3} y2={-2} />
+          {/* Every name is in the page; the ones that fit without overlapping are shown. */}
+          <text x={0} y={-h - 6} text-anchor="middle" class:list={{ show: labelled.has(d.slug) }}>
+            {damName(d, lang)}
+          </text>
+        </a>
+      ))
+    }
+  </svg>
+  <div class="zoom" hidden>
+    <button type="button" data-zoom="in" aria-label={t.zoom.in} title={t.zoom.in}>+</button>
+    <button type="button" data-zoom="out" aria-label={t.zoom.out} title={t.zoom.out} disabled>−</button>
+    <button type="button" data-zoom="reset" aria-label={t.zoom.reset} title={t.zoom.reset} disabled>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" /></svg>
+    </button>
+  </div>
+  </div>
+  <figcaption class="small muted">
+    {t.mapHow}{' '}<span class="zoom-how" hidden>{t.zoom.how}</span>{' '}
+    {t.mapNote(located.length, dams.length)}
+    <span class="credit">Natural Earth, Wikidata, © OpenStreetMap contributors</span>
+  </figcaption>
+</figure>
+
+<script>
+  // Zoom and pan with d3-zoom: the scroll wheel, a double click, dragging and two-finger pinching. The land
+  // is scaled; each tube moves to its scaled position but keeps its size, so crowded dams spread apart.
+  // Names are placed again at each zoom: biggest dams first, none overlapping.
+  import { select } from 'd3-selection'
+  import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom'
+
+  const W = 760
+  const H = 800
+  const MAX = 10
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    const svg = fig.querySelector('svg')!
+    const land = svg.querySelector<SVGGElement>('.land')!
+    const tubes = [...svg.querySelectorAll<SVGAElement>('.tube')].map((el) => ({
+      el,
+      slug: el.dataset.slug!,
+      x: Number(el.dataset.x),
+      y: Number(el.dataset.y),
+      h: Number(el.dataset.h),
+      w: Number(el.dataset.w),
+      rank: Number(el.dataset.rank),
+      text: el.querySelector('text')!,
+    }))
+    const highlight = fig.dataset.highlight
+    const order = [...tubes].sort((a, b) => Number(b.slug === highlight) - Number(a.slug === highlight) || a.rank - b.rank)
+    const baseLabels = Number(fig.dataset.labels ?? 6)
+    const [zin, zout, zreset] = ['in', 'out', 'reset'].map((k) => fig.querySelector<HTMLButtonElement>(`[data-zoom="${k}"]`)!)
+    fig.querySelector<HTMLElement>('.zoom')!.hidden = false
+    fig.querySelector<HTMLElement>('.zoom-how')!.hidden = false
+
+    let current: ZoomTransform = zoomIdentity
+    const draw = (t: ZoomTransform) => {
+      current = t
+      land.setAttribute('transform', t.toString())
+      for (const tb of tubes) tb.el.setAttribute('transform', `translate(${t.applyX(tb.x)},${t.applyY(tb.y)})`)
+      // Names: on the whole map, as many as the page asked for; zoomed in, every one that fits.
+      const limit = t.k === 1 ? baseLabels : Infinity
+      const boxes: { x0: number; x1: number; y0: number; y1: number }[] = []
+      let shown = 0
+      for (const tb of order) {
+        const x = t.applyX(tb.x)
+        const y = t.applyY(tb.y)
+        const box = { x0: x - tb.w / 2 - 3, x1: x + tb.w / 2 + 3, y0: y - tb.h - 20, y1: y - tb.h - 2 }
+        const inView = box.x1 > 0 && box.x0 < W && box.y1 > 0 && y < H
+        const free = !boxes.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)
+        const show = inView && (tb.slug === highlight || (shown < limit && free))
+        tb.text.classList.toggle('show', show)
+        if (show) {
+          boxes.push(box)
+          if (tb.slug !== highlight) shown++
+        }
+      }
+      zout.disabled = zreset.disabled = t.k <= 1
+      zin.disabled = t.k >= MAX
+      // Zoomed in, one finger moves the map; on the whole map it scrolls the page as usual.
+      svg.style.touchAction = t.k > 1 ? 'none' : 'pan-y'
+      fig.classList.toggle('zoomed', t.k > 1)
+    }
+
+    const behaviour = zoom<SVGSVGElement, unknown>()
+      .extent([
+        [0, 0],
+        [W, H],
+      ])
+      .scaleExtent([1, MAX])
+      .translateExtent([
+        [0, 0],
+        [W, H],
+      ])
+      // One finger on the whole map is left to the page, so it scrolls; two fingers always pinch.
+      .filter((e: Event) => {
+        if (e instanceof TouchEvent) return e.touches.length > 1 || current.k > 1
+        const m = e as MouseEvent
+        return (e.type === 'wheel' || !m.ctrlKey) && !m.button
+      })
+      .on('zoom', (e: { transform: ZoomTransform }) => draw(e.transform))
+    const sel = select(svg)
+    sel.call(behaviour)
+    zin.addEventListener('click', () => behaviour.scaleBy(sel, 2))
+    zout.addEventListener('click', () => behaviour.scaleBy(sel, 0.5))
+    zreset.addEventListener('click', () => behaviour.transform(sel, zoomIdentity))
+    draw(zoomIdentity)
+  }
+</script>
+
+<style>
+  .map {
+    margin: 0;
+  }
+  .frame {
+    position: relative;
+    max-inline-size: 760px;
+    margin-inline: auto;
+  }
+  .zoomed svg {
+    cursor: grab;
+  }
+  .zoomed svg:active {
+    cursor: grabbing;
+  }
+  .zoom {
+    position: absolute;
+    inset-block-start: 0.6rem;
+    inset-inline-end: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgb(14 57 54 / 0.12);
+  }
+  .zoom[hidden] {
+    display: none;
+  }
+  .zoom button {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: #f3f6f5;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .zoom button + button {
+    border-top: 1px solid var(--line);
+  }
+  .zoom button:hover:not(:disabled) {
+    background: #fff;
+  }
+  .zoom button:focus-visible {
+    outline: 2px solid var(--water);
+    outline-offset: -2px;
+  }
+  .zoom button:disabled {
+    color: var(--line);
+    cursor: default;
+  }
+  .zoom svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .frame > svg {
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    width: 100%;
+    max-inline-size: 760px;
+    margin-inline: auto;
+    height: auto;
+    overflow: hidden;
+    background: var(--paper-deep);
+    border-radius: 4px;
+  }
+  .neighbour {
+    fill: var(--paper-deep);
+    stroke: var(--paper);
+    stroke-width: 1;
+  }
+  .morocco {
+    fill: #f3f6f5;
+    stroke: var(--ink-soft);
+    stroke-width: 0.8;
+  }
+  .shadow {
+    fill: var(--ink);
+    opacity: 0.16;
+  }
+  .glass {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.1;
+  }
+  .rim {
+    fill: rgba(255, 255, 255, 0.55);
+    stroke: var(--ink);
+    stroke-width: 1.1;
+  }
+  .surface {
+    fill: #9fd0ea;
+  }
+  .shine {
+    stroke: #fff;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  .water {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  /* The one moment of motion on the site: the dams fill up once when the page opens. */
+  .fill-up .water {
+    animation: fill 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  .tube text {
+    display: none;
+    font-size: 13px;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: #f3f6f5;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .tube text.show {
+    display: inline;
+  }
+  .tube:hover :is(.glass, .rim),
+  .tube:focus-visible :is(.glass, .rim),
+  .tube.on :is(.glass, .rim) {
+    stroke: var(--water);
+    stroke-width: 2;
+  }
+  .tube.dim {
+    opacity: 0.45;
+  }
+  .tube:focus-visible {
+    outline: none;
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    max-width: var(--measure);
+  }
+  .credit {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+  }
+</style>

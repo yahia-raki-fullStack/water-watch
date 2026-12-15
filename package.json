@@ -6,16 +6,42 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "collect": "node collector/index.ts",
+    "places": "node collector/places.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc -p collector && tsc -p ."
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "astro": "^7.5.1",
+    "d3-geo": "^3.1.2",
+    "d3-scale": "^4.0.3",
+    "d3-selection": "^3.0.1",
+    "d3-shape": "^3.2.1",
+    "d3-zoom": "^3.0.1",
     "node-html-parser": "^9.0.22",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-selection": "^3.0.14",
+    "@types/d3-shape": "^3.2.0",
+    "@types/d3-zoom": "^3.0.9",
     "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

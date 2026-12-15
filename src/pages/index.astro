@@ -1,0 +1,29 @@
+---
+// The bare address picks a language from the browser, and offers all three for anyone without scripts.
+import '@fontsource/ibm-plex-sans-arabic/400.css'
+import '../styles/global.css'
+import { LANGS, dict } from '../lib/i18n.ts'
+import { href } from '../lib/url.ts'
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{dict.ar.site} | Water Watch</title>
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <script is:inline define:vars={{ base: href('ar').replace(/ar\/$/, '') }}>
+      const wanted = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2))
+      const lang = wanted.find((l) => ['ar', 'fr', 'en'].includes(l)) || 'ar'
+      location.replace(base + lang + '/')
+    </script>
+  </head>
+  <body>
+    <main class="wrap" style="padding-block: 3rem">
+      <ul>
+        {LANGS.map((l) => <li><a href={href(l)} lang={l}>{dict[l].site}: {dict[l].tagline}</a></li>)}
+      </ul>
+    </main>
+  </body>
+</html>

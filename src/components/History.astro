@@ -1,0 +1,78 @@
+---
+// The day-by-day line. With a single day there is nothing to draw yet, and the page says so.
+import { scaleLinear, scaleUtc } from 'd3-scale'
+import { line } from 'd3-shape'
+import type { Point } from '../lib/data.ts'
+import { dict, fmt, type Lang } from '../lib/i18n.ts'
+
+type Props = { points: Point[]; lang: Lang }
+const { points, lang } = Astro.props
+const t = dict[lang]
+const f = fmt(lang)
+const W = 720
+const H = 240
+const M = { top: 12, right: 16, bottom: 28, left: 44 }
+const first = points[0]
+const last = points.at(-1)
+const enough = points.length >= 2 && first && last
+const x = scaleUtc()
+  .domain([new Date(first?.date ?? 0), new Date(last?.date ?? 0)])
+  .range(lang === 'ar' ? [W - M.right, M.left] : [M.left, W - M.right])
+const y = scaleLinear().domain([0, 100]).range([H - M.bottom, M.top])
+const d = line<Point>()
+  .x((p) => x(new Date(p.date)))
+  .y((p) => y(p.rate))(points)
+const ticks = [0, 25, 50, 75, 100]
+const axisX = lang === 'ar' ? W - M.right + 8 : M.left - 8
+---
+
+{
+  enough ? (
+    <figure class="history">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.historyRange(f.date(first.date), f.date(last.date), points.length)}>
+        {ticks.map((v) => (
+          <g>
+            <line x1={M.left} x2={W - M.right} y1={y(v)} y2={y(v)} class="grid" />
+            <text x={axisX} y={y(v) + 4} text-anchor={lang === 'ar' ? 'start' : 'end'}>
+              {f.pct(v)}
+            </text>
+          </g>
+        ))}
+        <path d={d ?? ''} class="line" />
+        <text x={x(new Date(first.date))} y={H - 6} text-anchor="middle">
+          {f.shortDate(first.date)}
+        </text>
+        <text x={x(new Date(last.date))} y={H - 6} text-anchor="middle">
+          {f.shortDate(last.date)}
+        </text>
+      </svg>
+      <figcaption class="small muted">{t.historyRange(f.date(first.date), f.date(last.date), points.length)}</figcaption>
+    </figure>
+  ) : (
+    <p class="muted">{t.historyOne(f.date(first?.date ?? ''))}</p>
+  )
+}
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .line {
+    fill: none;
+    stroke: var(--water);
+    stroke-width: 2.5;
+  }
+  text {
+    font-size: 12px;
+    fill: var(--ink-soft);
+  }
+  figure {
+    margin: 0;
+  }
+</style>

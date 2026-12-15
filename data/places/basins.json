@@ -1,0 +1,11 @@
+[
+ { "id": "MH1", "nameAr": "ملوية", "nameFr": "Moulouya", "nameEn": "Moulouya" },
+ { "id": "MH2", "nameAr": "اللوكوس", "nameFr": "Loukkos", "nameEn": "Loukkos" },
+ { "id": "MH3", "nameAr": "سبو", "nameFr": "Sebou", "nameEn": "Sebou" },
+ { "id": "MH4", "nameAr": "زيز كير غريس", "nameFr": "Guir-Ziz-Rhéris", "nameEn": "Guir-Ziz-Rheris" },
+ { "id": "MH5", "nameAr": "أبي رقراق", "nameFr": "Bouregreg", "nameEn": "Bouregreg" },
+ { "id": "MH6", "nameAr": "أم الربيع", "nameFr": "Oum Er-Rbia", "nameEn": "Oum Er-Rbia" },
+ { "id": "MH7", "nameAr": "تانسيفت", "nameFr": "Tensift", "nameEn": "Tensift" },
+ { "id": "MH8", "nameAr": "سوس ماسة", "nameFr": "Souss-Massa", "nameEn": "Souss-Massa" },
+ { "id": "MH9", "nameAr": "درعة واد نون", "nameFr": "Drâa-Oued Noun", "nameEn": "Draa-Oued Noun" }
+]

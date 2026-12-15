@@ -1,7 +1,8 @@
 # Water Watch
 
-Morocco's dam levels, every day, as open data. The site (coming next) will show each dam and river basin on a
-map, with its history and how it compares with a year earlier.
+Morocco's dam levels, every day, as open data, and a site in Arabic, French and English that shows each dam
+and river basin on a map, with its history and how it compares with a year earlier:
+https://yahia-raki-fullstack.github.io/water-watch/
 
 ## Where the figures come from
 
@@ -29,6 +30,25 @@ Water Watch is not an official source. For decisions, check maadialna.ma.
 `rate_last_year` is the ministry's own figure for the same day a year earlier, kept in its own column. It is
 empty where the ministry shows none. History starts on 14 December 2026, the first day collected.
 
+`places/dams.json` gives each dam a slug, a Latin-script name and, where one could be sourced, its location
+with a link to where it came from: [Wikidata](https://www.wikidata.org) (CC0) or
+[OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL, © OpenStreetMap contributors). 46 of the 69
+dams have one; the others are left without a location rather than guessed. `places/basins.json` names the
+nine basins in the three languages.
+
+`places/sites.json` describes the real site of the 35 dams whose outline is mapped in OpenStreetMap: the
+outline, the type of dam (from Wikidata or OpenStreetMap where recorded, otherwise estimated from how wide the
+outline is, and marked as such), the crest and full levels, and how the water level rises with the volume
+stored. `places/terrain/<slug>.png` holds the ground around each one: a 192 by 192 grid of heights in tenths of
+a metre (red and green) with flags in blue, from the [Terrain Tiles on AWS Open Data](https://registry.opendata.aws/terrain-tiles/)
+(mostly NASA's SRTM, public domain; [sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)).
+`places/imagery/<slug>.jpg` colours the same square from space, from
+[Sentinel-2 cloudless 2016](https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel
+data 2016), CC BY 4.0. The elevation survey saw some lakes full of water, so their beds are not in the data; where that is the case
+the bed is drawn, `bedDrawn` says so, and the page says so too. `places/photos.json` credits the photo shown
+for 23 dams: each one is from [Wikimedia Commons](https://commons.wikimedia.org) under a free licence, and keeps
+its author, licence and file page.
+
 Free to reuse; please credit the Ministry of Equipment and Water (Maa Dialna) as the source of the figures.
 
 ## How collecting works
@@ -50,3 +70,22 @@ npm run collect    # read today's levels and save them; add -- --dry to only che
 ```
 
 Needs Node 24 or later, which runs the TypeScript files directly.
+
+`npm run places` rebuilds the site files above from OpenStreetMap, Wikidata, the terrain tiles, the satellite
+imagery and Commons; add `-- --no-photos` to keep the photos as they are. It is
+run by hand, not on a schedule, and its output is committed, so the site builds without the network.
+
+## The site
+
+An [Astro](https://astro.build) site in `src/`, built from `data/` into static pages: `/ar/`, `/fr/` and `/en/`,
+with a page per basin and per dam. The maps are drawn at build time with d3-geo. In the browser run the dams
+table (React) and the 3D views (three.js, loaded only when one is on screen): a dam's real site where it is
+known, an imagined valley otherwise. The built site also serves the data files under `/data/`.
+
+```
+npm run dev        # local site at http://localhost:4321/water-watch/
+npm run build      # static site in dist/
+```
+
+The "Publish the site" workflow rebuilds it on every push and after each successful collect, and publishes it
+on GitHub Pages. The country outline is Natural Earth (public domain).

@@ -1,0 +1,715 @@
+[
+ {
+  "slug": "enjil",
+  "nameAr": "إنجيل",
+  "nameLatin": "Enjil",
+  "basin": "MH1",
+  "location": null
+ },
+ {
+  "slug": "hassan-ii",
+  "nameAr": "الحسن الثاني",
+  "nameLatin": "Hassan II",
+  "basin": "MH1",
+  "location": {
+   "lat": 32.7916,
+   "lng": -4.7684,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884951"
+  }
+ },
+ {
+  "slug": "rkiza",
+  "nameAr": "الركيزة",
+  "nameLatin": "Rkiza",
+  "basin": "MH1",
+  "location": null
+ },
+ {
+  "slug": "tamalout",
+  "nameAr": "تمالوت",
+  "nameLatin": "Tamalout",
+  "basin": "MH1",
+  "location": null
+ },
+ {
+  "slug": "oued-za",
+  "nameAr": "سد على واد زا",
+  "nameLatin": "Oued Za",
+  "basin": "MH1",
+  "location": null
+ },
+ {
+  "slug": "sfissef",
+  "nameAr": "صفيصيف",
+  "nameLatin": "Sfissef",
+  "basin": "MH1",
+  "location": {
+   "lat": 32.3364,
+   "lng": -1.3456,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2516958173"
+  }
+ },
+ {
+  "slug": "mohammed-v",
+  "nameAr": "محمد الخامس",
+  "nameLatin": "Mohammed V",
+  "basin": "MH1",
+  "location": {
+   "lat": 34.6631,
+   "lng": -2.9383,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884977"
+  }
+ },
+ {
+  "slug": "mechraa-hammadi",
+  "nameAr": "مشرع حمادي",
+  "nameLatin": "Mechraa Hammadi",
+  "basin": "MH1",
+  "location": {
+   "lat": 34.7364,
+   "lng": -2.8047,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884969"
+  }
+ },
+ {
+  "slug": "ibn-battouta",
+  "nameAr": "إبن بطوطة",
+  "nameLatin": "Ibn Battouta",
+  "basin": "MH2",
+  "location": null
+ },
+ {
+  "slug": "charif-al-idrissi",
+  "nameAr": "الشريف الإدريسي",
+  "nameLatin": "Charif Al Idrissi",
+  "basin": "MH2",
+  "location": null
+ },
+ {
+  "slug": "nakhla",
+  "nameAr": "النخلة",
+  "nameLatin": "Nakhla",
+  "basin": "MH2",
+  "location": {
+   "lat": 35.48,
+   "lng": -5.41,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q5395487"
+  }
+ },
+ {
+  "slug": "abdelkrim-al-khattabi",
+  "nameAr": "بن عبد الكريم الخطابي",
+  "nameLatin": "Abdelkrim Al Khattabi",
+  "basin": "MH2",
+  "location": null
+ },
+ {
+  "slug": "9-avril-1947",
+  "nameAr": "تاسع أبريل 1947",
+  "nameLatin": "9 Avril 1947",
+  "basin": "MH2",
+  "location": {
+   "lat": 35.5282,
+   "lng": -5.8057,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q12215563"
+  }
+ },
+ {
+  "slug": "joumouaa",
+  "nameAr": "جمعة",
+  "nameLatin": "Joumouaa",
+  "basin": "MH2",
+  "location": {
+   "lat": 34.9349,
+   "lng": -4.3271,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/136166755"
+  }
+ },
+ {
+  "slug": "kharroub",
+  "nameAr": "خروب",
+  "nameLatin": "Kharroub",
+  "basin": "MH2",
+  "location": {
+   "lat": 35.3984,
+   "lng": -5.765,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1385872794"
+  }
+ },
+ {
+  "slug": "dar-khrofa",
+  "nameAr": "دار خروفة",
+  "nameLatin": "Dar Khrofa",
+  "basin": "MH2",
+  "location": {
+   "lat": 35.239,
+   "lng": -5.7783,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q106646502"
+  }
+ },
+ {
+  "slug": "smir",
+  "nameAr": "سمير",
+  "nameLatin": "Smir",
+  "basin": "MH2",
+  "location": {
+   "lat": 35.6864,
+   "lng": -5.3914,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q4807436"
+  }
+ },
+ {
+  "slug": "chefchaouen",
+  "nameAr": "شفشاون",
+  "nameLatin": "Chefchaouen",
+  "basin": "MH2",
+  "location": null
+ },
+ {
+  "slug": "tanger-med",
+  "nameAr": "طنجة المتوسط",
+  "nameLatin": "Tanger Med",
+  "basin": "MH2",
+  "location": null
+ },
+ {
+  "slug": "moulay-hassan-ben-el-mehdi",
+  "nameAr": "م. لحسن بن المهدي",
+  "nameLatin": "Moulay Hassan Ben El Mehdi",
+  "basin": "MH2",
+  "location": null
+ },
+ {
+  "slug": "oued-el-makhazine",
+  "nameAr": "وادي المخازن",
+  "nameLatin": "Oued El Makhazine",
+  "basin": "MH2",
+  "location": {
+   "lat": 34.9451,
+   "lng": -5.701,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q86975229"
+  }
+ },
+ {
+  "slug": "asfalou",
+  "nameAr": "أسفالو",
+  "nameLatin": "Asfalou",
+  "basin": "MH3",
+  "location": {
+   "lat": 34.6561,
+   "lng": -4.1693,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/120681358"
+  }
+ },
+ {
+  "slug": "idriss-ier",
+  "nameAr": "إدريس الأول",
+  "nameLatin": "Idriss Ier",
+  "basin": "MH3",
+  "location": {
+   "lat": 34.1614,
+   "lng": -4.7492,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q5989737"
+  }
+ },
+ {
+  "slug": "sahla",
+  "nameAr": "الساهلة",
+  "nameLatin": "Sahla",
+  "basin": "MH3",
+  "location": {
+   "lat": 34.5781,
+   "lng": -4.6624,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13836099935"
+  }
+ },
+ {
+  "slug": "el-kansera",
+  "nameAr": "القنصرة",
+  "nameLatin": "El Kansera",
+  "basin": "MH3",
+  "location": {
+   "lat": 34.0416,
+   "lng": -5.9073,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q15216318"
+  }
+ },
+ {
+  "slug": "al-wahda",
+  "nameAr": "الوحدة",
+  "nameLatin": "Al Wahda",
+  "basin": "MH3",
+  "location": {
+   "lat": 34.5962,
+   "lng": -5.198,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q292131"
+  }
+ },
+ {
+  "slug": "bab-louta",
+  "nameAr": "باب لوطا",
+  "nameLatin": "Bab Louta",
+  "basin": "MH3",
+  "location": {
+   "lat": 33.9975,
+   "lng": -4.3161,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/131450950"
+  }
+ },
+ {
+  "slug": "bouhouda",
+  "nameAr": "بوهودة",
+  "nameLatin": "Bouhouda",
+  "basin": "MH3",
+  "location": {
+   "lat": 34.6103,
+   "lng": -4.5734,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/167316343"
+  }
+ },
+ {
+  "slug": "sidi-chahed",
+  "nameAr": "سيدي الشاهد",
+  "nameLatin": "Sidi Chahed",
+  "basin": "MH3",
+  "location": {
+   "lat": 34.1059,
+   "lng": -5.3197,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/152388836"
+  }
+ },
+ {
+  "slug": "allal-al-fassi",
+  "nameAr": "علال الفاسي",
+  "nameLatin": "Allal Al Fassi",
+  "basin": "MH3",
+  "location": {
+   "lat": 33.9314,
+   "lng": -4.6772,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q4730393"
+  }
+ },
+ {
+  "slug": "mnaa-sebou",
+  "nameAr": "منع سبو",
+  "nameLatin": "Mnaa Sebou",
+  "basin": "MH3",
+  "location": null
+ },
+ {
+  "slug": "michlifen",
+  "nameAr": "ميشليفن",
+  "nameLatin": "Michlifen",
+  "basin": "MH3",
+  "location": {
+   "lat": 33.4928,
+   "lng": -5.1776,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q120359644"
+  }
+ },
+ {
+  "slug": "todgha",
+  "nameAr": "تودغى",
+  "nameLatin": "Todgha",
+  "basin": "MH4",
+  "location": null
+ },
+ {
+  "slug": "hassan-addakhil",
+  "nameAr": "حسن الداخل",
+  "nameLatin": "Hassan Addakhil",
+  "basin": "MH4",
+  "location": {
+   "lat": 31.9932,
+   "lng": -4.4608,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/396771343"
+  }
+ },
+ {
+  "slug": "kaddoussa",
+  "nameAr": "قدوسة",
+  "nameLatin": "Kaddoussa",
+  "basin": "MH4",
+  "location": {
+   "lat": 32.1821,
+   "lng": -3.785,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1080725440"
+  }
+ },
+ {
+  "slug": "el-himer",
+  "nameAr": "الحمر",
+  "nameLatin": "El Himer",
+  "basin": "MH5",
+  "location": null
+ },
+ {
+  "slug": "oued-el-maleh",
+  "nameAr": "المالح",
+  "nameLatin": "Oued El Maleh",
+  "basin": "MH5",
+  "location": {
+   "lat": 33.5069,
+   "lng": -7.3397,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q27513866"
+  }
+ },
+ {
+  "slug": "tamesna",
+  "nameAr": "تامسنا",
+  "nameLatin": "Tamesna",
+  "basin": "MH5",
+  "location": null
+ },
+ {
+  "slug": "tiddas",
+  "nameAr": "تيداس",
+  "nameLatin": "Tiddas",
+  "basin": "MH5",
+  "location": {
+   "lat": 33.5817,
+   "lng": -6.3178,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1148791531"
+  }
+ },
+ {
+  "slug": "sidi-mohammed-ben-abdellah",
+  "nameAr": "محمد بن عبد الله",
+  "nameLatin": "Sidi Mohammed Ben Abdellah",
+  "basin": "MH5",
+  "location": {
+   "lat": 33.8726,
+   "lng": -6.703,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/1405317"
+  }
+ },
+ {
+  "slug": "ahmed-el-hansali",
+  "nameAr": "أحمد الحنصالي",
+  "nameLatin": "Ahmed El Hansali",
+  "basin": "MH6",
+  "location": {
+   "lat": 32.7132,
+   "lng": -5.8609,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q86989046"
+  }
+ },
+ {
+  "slug": "ait-messaoud",
+  "nameAr": "أيت مسعود",
+  "nameLatin": "Aït Messaoud",
+  "basin": "MH6",
+  "location": null
+ },
+ {
+  "slug": "imfout",
+  "nameAr": "إمفوت",
+  "nameLatin": "Imfout",
+  "basin": "MH6",
+  "location": {
+   "lat": 32.7255,
+   "lng": -7.9266,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2885028"
+  }
+ },
+ {
+  "slug": "hassan-ier",
+  "nameAr": "الحسن الأول",
+  "nameLatin": "Hassan Ier",
+  "basin": "MH6",
+  "location": {
+   "lat": 31.8139,
+   "lng": -6.8228,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q64483"
+  }
+ },
+ {
+  "slug": "daourat",
+  "nameAr": "الداورات",
+  "nameLatin": "Daourat",
+  "basin": "MH6",
+  "location": {
+   "lat": 32.9369,
+   "lng": -8.0667,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884934"
+  }
+ },
+ {
+  "slug": "al-massira",
+  "nameAr": "المسيرة",
+  "nameLatin": "Al Massira",
+  "basin": "MH6",
+  "location": {
+   "lat": 32.4755,
+   "lng": -7.6376,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884929"
+  }
+ },
+ {
+  "slug": "bin-el-ouidane",
+  "nameAr": "بين الويدان",
+  "nameLatin": "Bin El Ouidane",
+  "basin": "MH6",
+  "location": {
+   "lat": 32.1067,
+   "lng": -6.4639,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884936"
+  }
+ },
+ {
+  "slug": "timinoutine",
+  "nameAr": "تيمينوتين",
+  "nameLatin": "Timinoutine",
+  "basin": "MH6",
+  "location": null
+ },
+ {
+  "slug": "sidi-said-maachou",
+  "nameAr": "س. سعيد معاشو",
+  "nameLatin": "Sidi Saïd Maâchou",
+  "basin": "MH6",
+  "location": {
+   "lat": 33.1422,
+   "lng": -8.1064,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884987"
+  }
+ },
+ {
+  "slug": "sidi-driss",
+  "nameAr": "سيدي إدريس",
+  "nameLatin": "Sidi Driss",
+  "basin": "MH6",
+  "location": null
+ },
+ {
+  "slug": "moulay-youssef",
+  "nameAr": "مولاي يوسف",
+  "nameLatin": "Moulay Youssef",
+  "basin": "MH6",
+  "location": {
+   "lat": 31.6284,
+   "lng": -7.2447,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/31014085"
+  }
+ },
+ {
+  "slug": "abou-al-abbas-sebti",
+  "nameAr": "أبو العباس السبتي",
+  "nameLatin": "Abou Al Abbas Sebti",
+  "basin": "MH7",
+  "location": null
+ },
+ {
+  "slug": "ben-slimane-al-jazouli",
+  "nameAr": "بن سليمان الجزولي",
+  "nameLatin": "Ben Slimane Al Jazouli",
+  "basin": "MH7",
+  "location": null
+ },
+ {
+  "slug": "lalla-takerkoust",
+  "nameAr": "لالة تاكركوست",
+  "nameLatin": "Lalla Takerkoust",
+  "basin": "MH7",
+  "location": {
+   "lat": 31.3547,
+   "lng": -8.1358,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q27520143"
+  }
+ },
+ {
+  "slug": "moulay-abderrahmane",
+  "nameAr": "مولاي عبد الرحمان",
+  "nameLatin": "Moulay Abderrahmane",
+  "basin": "MH7",
+  "location": null
+ },
+ {
+  "slug": "yacoub-el-mansour",
+  "nameAr": "يعقوب المنصور",
+  "nameLatin": "Yacoub El Mansour",
+  "basin": "MH7",
+  "location": {
+   "lat": 31.1899,
+   "lng": -8.0882,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q136850570"
+  }
+ },
+ {
+  "slug": "ahl-souss",
+  "nameAr": "أهل سوس",
+  "nameLatin": "Ahl Souss",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.0537,
+   "lng": -9.1282,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/119569970"
+  }
+ },
+ {
+  "slug": "aoulouz",
+  "nameAr": "أولوز",
+  "nameLatin": "Aoulouz",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.7069,
+   "lng": -8.1164,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q12215566"
+  }
+ },
+ {
+  "slug": "imi-el-kheng",
+  "nameAr": "إمي الخنك",
+  "nameLatin": "Imi El Kheng",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.6673,
+   "lng": -8.5322,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/179486552"
+  }
+ },
+ {
+  "slug": "dkhila",
+  "nameAr": "الدخيلة",
+  "nameLatin": "Dkhila",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.5694,
+   "lng": -9.2852,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/387880522"
+  }
+ },
+ {
+  "slug": "mokhtar-soussi",
+  "nameAr": "المختار السوسي",
+  "nameLatin": "Mokhtar Soussi",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.7346,
+   "lng": -7.98,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884975"
+  }
+ },
+ {
+  "slug": "sidi-abdellah",
+  "nameAr": "سيدي عبد الله",
+  "nameLatin": "Sidi Abdellah",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.6364,
+   "lng": -8.8243,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q106644512"
+  }
+ },
+ {
+  "slug": "abdelmoumen",
+  "nameAr": "عبد المومن",
+  "nameLatin": "Abdelmoumen",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.6752,
+   "lng": -9.1991,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/289868587"
+  }
+ },
+ {
+  "slug": "moulay-abdellah",
+  "nameAr": "مولاي عبد الله",
+  "nameLatin": "Moulay Abdellah",
+  "basin": "MH8",
+  "location": {
+   "lat": 30.7615,
+   "lng": -9.6858,
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/117814438"
+  }
+ },
+ {
+  "slug": "youssef-ben-tachfine",
+  "nameAr": "يوسف بن تاشفين",
+  "nameLatin": "Youssef Ben Tachfine",
+  "basin": "MH8",
+  "location": {
+   "lat": 29.8456,
+   "lng": -9.4944,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2884999"
+  }
+ },
+ {
+  "slug": "agdez",
+  "nameAr": "أكدز",
+  "nameLatin": "Agdez",
+  "basin": "MH9",
+  "location": null
+ },
+ {
+  "slug": "al-mansour-eddahbi",
+  "nameAr": "المنصور الذهبي",
+  "nameLatin": "Al Mansour Eddahbi",
+  "basin": "MH9",
+  "location": {
+   "lat": 30.9399,
+   "lng": -6.77,
+   "source": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q19309492"
+  }
+ },
+ {
+  "slug": "touizgui-remz",
+  "nameAr": "تويزكي الرمز",
+  "nameLatin": "Touizgui Remz",
+  "basin": "MH9",
+  "location": null
+ },
+ {
+  "slug": "moulay-ali-cherif",
+  "nameAr": "مولاي علي الشريف",
+  "nameLatin": "Moulay Ali Cherif",
+  "basin": "MH9",
+  "location": null
+ }
+]

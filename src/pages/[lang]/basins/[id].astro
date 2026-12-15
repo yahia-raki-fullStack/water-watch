@@ -1,0 +1,107 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import DamMap from '../../../components/DamMap.astro'
+import History from '../../../components/History.astro'
+import { basinHistory, basinName, basins, damName, dams, latest } from '../../../lib/data.ts'
+import { LANGS, dict, fmt, type Lang } from '../../../lib/i18n.ts'
+import { href } from '../../../lib/url.ts'
+
+export const getStaticPaths = () =>
+  LANGS.flatMap((lang) => basins.map((b) => ({ params: { lang, id: b.id.toLowerCase() }, props: { basin: b } })))
+
+const lang = Astro.params.lang as Lang
+const { basin } = Astro.props
+const t = dict[lang]
+const f = fmt(lang)
+const name = basinName(basin.id, lang)
+const own = dams.filter((d) => d.basinId === basin.id).sort((a, b) => b.rate - a.rate)
+const diff = basin.rate - basin.rateLastYear
+const capacity = basin.rate > 0 ? (basin.stockMm3 * 100) / basin.rate : null
+---
+
+<Layout lang={lang} title={t.inBasin(name)} description={`${t.inBasin(name)}: ${f.pct(basin.rate)}. ${t.descriptions.home}`} path={`basins/${basin.id.toLowerCase()}/`}>
+  <section class="wrap head">
+    <p class="small muted"><a href={href(lang)}>{t.basinsTitle}</a></p>
+    <h1>{t.inBasin(name)}</h1>
+    <dl class="facts">
+      <div><dt>{t.rate}</dt><dd>{f.pct(basin.rate)}</dd></div>
+      <div><dt>{t.stock}</dt><dd>{f.num(basin.stockMm3)} <span class="small">{t.unit}</span></dd></div>
+      {capacity !== null && <div><dt>{t.capacity}</dt><dd>{f.num(capacity)} <span class="small">{t.unit}</span></dd></div>}
+      <div>
+        <dt>{t.changeVsLastYear}</dt>
+        <dd class={diff >= 0 ? 'up' : 'down'}>{f.points(diff)} <span class="small">{t.pointsUnit}</span></dd>
+      </div>
+    </dl>
+    <p class="small muted">
+      <time datetime={latest.date}>{t.hero.asOf(f.date(latest.date))}</time>. {capacity !== null && t.capacityNote}
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>{t.damsInBasin}</h2>
+        <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.dam}</th>
+              <th scope="col" class="num">{t.rate}</th>
+              <th scope="col" class="num">{t.stock} ({t.unit})</th>
+              <th scope="col" class="num">{t.lastYear}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              own.map((d) => (
+                <tr>
+                  <th scope="row"><a href={href(lang, `dams/${d.slug}/`)}>{damName(d, lang)}</a></th>
+                  <td class="num">{f.pct(d.rate)}</td>
+                  <td class="num">{f.num(d.stockMm3)}</td>
+                  <td class="num">{d.rateLastYear === null ? '' : f.pct(d.rateLastYear)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <DamMap dams={dams.filter((d) => d.basinId === basin.id)} lang={lang} labels={4} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.history}</h2>
+      <History points={basinHistory(basin.id)} lang={lang} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .head {
+    padding-block: clamp(2rem, 5vw, 3rem);
+  }
+  .head .facts {
+    margin-block: 1.5rem 1rem;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  tbody th {
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  @media (max-width: 860px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

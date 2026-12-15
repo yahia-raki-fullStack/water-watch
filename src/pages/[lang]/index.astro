@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import DamMap from '../../components/DamMap.astro'
+import Dam3D from '../../components/Dam3D.astro'
+import BasinRows from '../../components/BasinRows.astro'
+import History from '../../components/History.astro'
+import { dams, latest, nationalHistory } from '../../lib/data.ts'
+import { LANGS, dict, fmt, type Lang } from '../../lib/i18n.ts'
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }))
+const lang = Astro.params.lang as Lang
+const t = dict[lang]
+const f = fmt(lang)
+const n = latest.national
+---
+
+<Layout lang={lang} description={t.descriptions.home} path="">
+  <section class="hero wrap">
+    <div class="text">
+      <h1>{t.hero.title(f.pct(n.rate))}</h1>
+      <p class="lead">{t.hero.lastYear(f.pct(n.rateLastYear))}</p>
+      <p class="lead">{t.hero.stock(f.num(n.stockMm3), f.num(n.capacityMm3))}</p>
+      <p class="small muted">
+        <time datetime={latest.date}>{t.hero.asOf(f.date(latest.date))}</time>
+      </p>
+    </div>
+    <Dam3D rate={n.rate} seed="morocco" lang={lang} />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.mapTitle}</h2>
+      <DamMap dams={dams} lang={lang} animate />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.basinsTitle}</h2>
+      <p class="muted">{t.basinsIntro}</p>
+      <BasinRows basins={latest.basins} lang={lang} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.history}</h2>
+      <History points={nationalHistory()} lang={lang} />
+    </div>
+  </section>
+</Layout>
+
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .text h1 {
+    margin-bottom: 0.75rem;
+  }
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

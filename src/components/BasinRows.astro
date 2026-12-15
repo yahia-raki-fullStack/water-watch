@@ -1,0 +1,102 @@
+---
+import { basinName } from '../lib/data.ts'
+import { dict, fmt, type Lang } from '../lib/i18n.ts'
+import { href } from '../lib/url.ts'
+import type { Basin } from '../../collector/schema.ts'
+
+type Props = { basins: Basin[]; lang: Lang }
+const { basins, lang } = Astro.props
+const t = dict[lang]
+const f = fmt(lang)
+const rows = [...basins].sort((a, b) => b.rate - a.rate)
+---
+
+<ol class="rows">
+  {
+    rows.map((b) => {
+      const diff = b.rate - b.rateLastYear
+      return (
+        <li>
+          <a class="name" href={href(lang, `basins/${b.id.toLowerCase()}/`)}>
+            {basinName(b.id, lang)}
+          </a>
+          <span class="meta small muted">
+            {t.damCount(b.damCount)}{lang === 'ar' ? '، ' : ', '}{f.num(b.stockMm3)} {t.unit}
+          </span>
+          <span class="track" aria-hidden="true">
+            <span class="fill" style={`inline-size: ${Math.min(b.rate, 100)}%`} />
+            <span class="then" style={`inset-inline-start: ${Math.min(b.rateLastYear, 100)}%`} />
+          </span>
+          <span class="value">{f.pct(b.rate)}</span>
+          <span class:list={['diff', 'small', diff >= 0 ? 'up' : 'down']}>
+            {f.points(diff)} {t.pointsUnit}
+            <span class="visually-hidden">
+              ({t.lastYear}: {f.pct(b.rateLastYear)})
+            </span>
+          </span>
+        </li>
+      )
+    })
+  }
+</ol>
+
+<style>
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(9rem, 15rem) 1fr 5rem 6.5rem;
+    grid-template-areas: 'name track value diff' 'meta track value diff';
+    align-items: center;
+    column-gap: 1.25rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .name {
+    grid-area: name;
+    font-weight: 600;
+  }
+  .meta {
+    grid-area: meta;
+  }
+  .track {
+    grid-area: track;
+    position: relative;
+    block-size: 1.4rem;
+    background: var(--paper-deep);
+    border-radius: 2px;
+  }
+  .fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    background: var(--water);
+    border-radius: 2px;
+  }
+  .then {
+    position: absolute;
+    inset-block: -0.3rem;
+    inline-size: 2px;
+    background: var(--ink);
+  }
+  .value {
+    grid-area: value;
+    font-size: 1.25rem;
+    font-weight: 300;
+    text-align: end;
+  }
+  .diff {
+    grid-area: diff;
+    text-align: end;
+  }
+  @media (max-width: 640px) {
+    li {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: 'name value' 'meta diff' 'track track';
+      row-gap: 0.35rem;
+    }
+  }
+</style>

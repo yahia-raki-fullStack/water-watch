@@ -1,0 +1,75 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { readings } from '../../lib/data.ts'
+import { LANGS, dict, fmt, type Lang } from '../../lib/i18n.ts'
+import { asset } from '../../lib/url.ts'
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }))
+const lang = Astro.params.lang as Lang
+const t = dict[lang]
+const f = fmt(lang)
+const first = readings[0]?.date ?? ''
+const last = readings.at(-1)?.date ?? ''
+
+// Column names stay in English in every language: they are what a script reading the files will see.
+const files = [
+  { file: 'national.csv', columns: 'date, rate, stock_mm3, capacity_mm3, rate_last_year' },
+  { file: 'basins.csv', columns: 'date, basin_id, basin_name_ar, rate, stock_mm3, rate_last_year, dam_count' },
+  { file: 'dams.csv', columns: 'date, basin_id, dam_name_ar, rate, stock_mm3, rate_last_year' },
+  { file: 'places/dams.json', columns: 'slug, nameAr, nameLatin, basin, location { lat, lng, source, url }' },
+  { file: 'places/basins.json', columns: 'id, nameAr, nameFr, nameEn' },
+]
+---
+
+<Layout lang={lang} title={t.dataPage.title} description={t.descriptions.data} path="data/">
+  <section class="wrap page">
+    <h1>{t.dataPage.title}</h1>
+    <p class="lead">{t.dataPage.intro}</p>
+    <p class="muted">{t.historyRange(f.date(first), f.date(last), readings.length)}</p>
+
+    <h2>{t.dataPage.files}</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">{t.dataPage.download}</th><th scope="col">{t.dataPage.columns}</th></tr>
+        </thead>
+        <tbody>
+          {
+            files.map((x) => (
+              <tr>
+                <th scope="row"><a href={asset(`data/${x.file}`)} download><code>{x.file}</code></a></th>
+                <td dir="ltr"><code>{x.columns}</code></td>
+              </tr>
+            ))
+          }
+          <tr>
+            <th scope="row"><a href={asset(`data/daily/${last}.json`)}><code>daily/{last}.json</code></a></th>
+            <td>{t.dataPage.daily}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{t.dataPage.licence}</h2>
+    <p>{t.dataPage.licenceText}</p>
+    <p>{t.dataPage.placesText}</p>
+  </section>
+</Layout>
+
+<style>
+  .page {
+    padding-block: clamp(2rem, 5vw, 3rem);
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  code {
+    font-size: 0.9rem;
+  }
+</style>

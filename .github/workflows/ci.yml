@@ -1,4 +1,4 @@
-# Type-checks and tests every push, so a change to the collector cannot break tomorrow's run unnoticed.
+# Type-checks, tests and builds every push, so a change cannot break tomorrow's collect or publish unnoticed.
 name: Check
 
 on:
@@ -18,3 +18,4 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run build

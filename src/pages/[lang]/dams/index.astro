@@ -1,0 +1,61 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import { DamTable, type Row } from '../../../components/DamTable.tsx'
+import { basinName, basins, damName, dams, latest } from '../../../lib/data.ts'
+import { LANGS, dict, fmt, type Lang } from '../../../lib/i18n.ts'
+import { href } from '../../../lib/url.ts'
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }))
+const lang = Astro.params.lang as Lang
+const t = dict[lang]
+const f = fmt(lang)
+const rows: Row[] = dams.map((d) => ({
+  slug: d.slug,
+  name: damName(d, lang),
+  alt: lang === 'ar' ? (d.nameLatin ?? '') : d.nameAr,
+  basinId: d.basinId,
+  basin: basinName(d.basinId, lang),
+  rate: d.rate,
+  stock: d.stockMm3,
+  capacity: d.capacityMm3,
+  lastYear: d.rateLastYear,
+}))
+const locale = { ar: 'ar-MA', fr: 'fr-MA', en: 'en-GB' }[lang]
+---
+
+<Layout lang={lang} title={t.allDams} description={t.descriptions.dams} path="dams/">
+  <section class="wrap page">
+    <h1>{t.allDams}</h1>
+    <p class="lead">{t.damsIntro}</p>
+    <p class="small muted">
+      <time datetime={latest.date}>{t.hero.asOf(f.date(latest.date))}</time>. {t.capacityNote}
+    </p>
+    <DamTable
+      client:load
+      rows={rows}
+      basins={basins.map((b) => ({ id: b.id, name: basinName(b.id, lang) }))}
+      locale={locale}
+      base={href(lang)}
+      text={{
+        search: t.search,
+        allBasins: t.allBasins,
+        noMatch: t.noMatch,
+        shownOf: t.shownOf('{shown}', '{total}'),
+        dam: t.dam,
+        basin: t.basin,
+        rate: t.rate,
+        stock: t.stock,
+        capacity: t.capacity,
+        change: t.change,
+        unit: t.unit,
+        caption: t.allDams,
+      }}
+    />
+  </section>
+</Layout>
+
+<style>
+  .page {
+    padding-block: clamp(2rem, 5vw, 3rem);
+  }
+</style>

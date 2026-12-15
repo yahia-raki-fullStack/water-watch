@@ -1,0 +1,278 @@
+:root {
+  --paper: #e7edeb;
+  --paper-deep: #d8e2df;
+  --ink: #0e3936;
+  --ink-soft: #46625e;
+  --line: #b6c7c3;
+  --water: #1d6fa3;
+  --water-pale: #a9cde0;
+  --clay: #a63a24;
+  --measure: 68ch;
+  --page: 1180px;
+  --gap: clamp(1rem, 3vw, 2rem);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: balance;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--water);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--water);
+}
+
+:focus-visible {
+  outline: 3px solid var(--water);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gap), var(--page));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* Figures that read as a pair: big value with its label underneath. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.25rem var(--gap);
+  margin: 0;
+}
+
+.facts div {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.5rem;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.up {
+  color: var(--water);
+}
+
+.down {
+  color: var(--clay);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  text-align: start;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+}
+
+th {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+td.num,
+th.num {
+  text-align: end;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* The dams table is a React island, so its styles live here rather than in a scoped block. */
+.dam-table .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.dam-table label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.dam-table input,
+.dam-table select {
+  font: inherit;
+  color: var(--ink);
+  background: #f3f6f5;
+  border: 1px solid var(--ink-soft);
+  border-radius: 3px;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
+  min-width: 14rem;
+}
+.dam-table .count {
+  margin: 0 0 0.6rem;
+  margin-inline-start: auto;
+  color: var(--ink-soft);
+}
+.dam-table .scroll {
+  overflow-x: auto;
+}
+.dam-table table {
+  min-width: 46rem;
+}
+.dam-table tbody th {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.dam-table .sort {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0.4rem 0;
+  cursor: pointer;
+  min-height: 44px;
+  text-align: inherit;
+}
+.dam-table .sort.on {
+  color: var(--ink);
+}
+.dam-table .gauge {
+  display: inline-block;
+  inline-size: 3.5rem;
+  block-size: 0.5rem;
+  background: var(--paper-deep);
+  margin-inline-end: 0.6rem;
+  vertical-align: middle;
+}
+.dam-table .gauge span {
+  display: block;
+  block-size: 100%;
+  background: var(--water);
+}
+.dam-table .empty {
+  padding: 1.5rem 0;
+  color: var(--ink-soft);
+}
+.dam-table .val {
+  display: inline-block;
+  min-inline-size: 4.5rem;
+}
+
+@media (max-width: 640px) {
+  th,
+  td {
+    padding: 0.5rem 0.45rem;
+  }
+}

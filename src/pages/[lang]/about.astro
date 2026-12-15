@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { LANGS, dict, type Lang } from '../../lib/i18n.ts'
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }))
+const lang = Astro.params.lang as Lang
+const t = dict[lang]
+---
+
+<Layout lang={lang} title={t.about.title} description={t.descriptions.about} path="about/">
+  <section class="wrap page">
+    <h1>{t.about.title}</h1>
+    {t.about.body.map((p) => <p class="lead">{p}</p>)}
+    <h2>{t.about.checksTitle}</h2>
+    <ul>{t.about.checks.map((c) => <li>{c}</li>)}</ul>
+    <h2>{t.about.limitsTitle}</h2>
+    <ul>{t.about.limits.map((c) => <li>{c}</li>)}</ul>
+    <h2>{t.source}</h2>
+    <p>
+      {t.sourceLine}{' '}
+      <a href="https://maadialna.ma/ar" rel="external">maadialna.ma</a>
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .page {
+    padding-block: clamp(2rem, 5vw, 3rem);
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+  li {
+    max-width: var(--measure);
+    margin-bottom: 0.4rem;
+  }
+</style>
