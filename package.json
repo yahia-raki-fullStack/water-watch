@@ -12,7 +12,7 @@
     "collect": "node collector/index.ts",
     "places": "node collector/places.ts",
     "test": "vitest run",
-    "typecheck": "tsc -p collector && tsc -p ."
+    "typecheck": "tsc -p collector && astro sync && tsc -p ."
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
